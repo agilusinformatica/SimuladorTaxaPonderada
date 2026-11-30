@@ -360,11 +360,11 @@ const COMMISSION_TABLES = {
     ],
     "PMMG": [
         { "limit_s_seg": 0.0202, "limit_c_seg": 0.0202, "table": "Tabela 1", "rate": 0.005 },
-        { "limit_s_seg": 0.0203, "limit_c_seg": 0.0203, "table": "Tabela 2", "rate": 0.01 },
-        { "limit_s_seg": 0.0204, "limit_c_seg": 0.0204, "table": "Tabela 3", "rate": 0.015 },
-        { "limit_s_seg": 0.0206, "limit_c_seg": 0.0206, "table": "Tabela 4", "rate": 0.02 },
-        { "limit_s_seg": 0.0207, "limit_c_seg": 0.0207, "table": "Tabela 5", "rate": 0.025 },
-        { "limit_s_seg": 0.0208, "limit_c_seg": 0.0208, "table": "Tabela 6", "rate": 0.03 }
+        { "limit_s_seg": 0.0204, "limit_c_seg": 0.0204, "table": "Tabela 2", "rate": 0.01 },
+        { "limit_s_seg": 0.0205, "limit_c_seg": 0.0205, "table": "Tabela 3", "rate": 0.015 },
+        { "limit_s_seg": 0.0207, "limit_c_seg": 0.0207, "table": "Tabela 4", "rate": 0.02 },
+        { "limit_s_seg": 0.0208, "limit_c_seg": 0.0208, "table": "Tabela 5", "rate": 0.025 },
+        { "limit_s_seg": 0.0210, "limit_c_seg": 0.0210, "table": "Tabela 6", "rate": 0.03 }
     ],
     "Tribunais Estaduais": [
         { "limit_s_seg": 0.0201, "limit_c_seg": 0.0201, "table": "Tabela 1", "rate": 0.005 },
