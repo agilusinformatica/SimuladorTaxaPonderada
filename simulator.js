@@ -673,7 +673,7 @@ function simulate(inputs) {
             { "limit_s_seg": 0.0185, "limit_c_seg": null, "table": "Tabela 6", "rate": 0.03 }
         ]
 
-        RATES.INSS.min = 1.79
+        RATES.INSS.min = 0.0179
     }
 
     if (canal?.toUpperCase() === 'DS') {
