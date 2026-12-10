@@ -656,11 +656,25 @@ function simulate(inputs) {
         dataNascimento, // YYYY-MM-DD (opcional)
         alternativeRates, // object of objects {"Siape": {min: 0.0150, max: 0.0180}}
         comissionsAdded, // object of objects {"Siape": [{"limit_s_seg": 0.0150, "limit_c_seg": 0.0150, "table": "Tabela 1", "rate": 0.005}]
-        canal
+        canal,
+        filialId
     } = inputs;
 
     let RATES = copyObject(APOIO_RATES)
     let COMISSIONS = copyObject(COMMISSION_TABLES)
+
+    if ([6972, 6974, 7115, 7189, 7223, 7226, 7268, 7269, 7270].includes(filialId)) {
+        COMISSIONS['INSS'] = [
+            { "limit_s_seg": 0.0179, "limit_c_seg": null, "table": "Tabela 1", "rate": 0.005 },
+            { "limit_s_seg": 0.018, "limit_c_seg": null, "table": "Tabela 2", "rate": 0.01 },
+            { "limit_s_seg": 0.0182, "limit_c_seg": null, "table": "Tabela 3", "rate": 0.015 },
+            { "limit_s_seg": 0.0183, "limit_c_seg": null, "table": "Tabela 4", "rate": 0.02 },
+            { "limit_s_seg": 0.0184, "limit_c_seg": null, "table": "Tabela 5", "rate": 0.025 },
+            { "limit_s_seg": 0.0185, "limit_c_seg": null, "table": "Tabela 6", "rate": 0.03 }
+        ]
+
+        RATES.INSS.min = 1.79
+    }
 
     if (canal?.toUpperCase() === 'DS') {
         RATES = copyObject(APOIO_RATES_DS)
