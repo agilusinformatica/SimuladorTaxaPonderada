@@ -97,7 +97,7 @@ let APOIO_RATES = {
         "max": 0.05
     },
     "INSS": {
-        "min": 0.0179,
+        "min": 0.0169,
         "max": 0.0185
     },
     "IPSEMG": {
@@ -291,12 +291,10 @@ const COMMISSION_TABLES = {
         { "limit_s_seg": 0.0228, "limit_c_seg": 0.0228, "table": "Tabela 6", "rate": 0.03 }
     ],
     "INSS": [
-        { "limit_s_seg": 0.0179, "limit_c_seg": null, "table": "Tabela 1", "rate": 0.005 },
-        { "limit_s_seg": 0.018, "limit_c_seg": null, "table": "Tabela 2", "rate": 0.01 },
-        { "limit_s_seg": 0.0182, "limit_c_seg": null, "table": "Tabela 3", "rate": 0.015 },
-        { "limit_s_seg": 0.0183, "limit_c_seg": null, "table": "Tabela 4", "rate": 0.02 },
-        { "limit_s_seg": 0.0184, "limit_c_seg": null, "table": "Tabela 5", "rate": 0.025 },
-        { "limit_s_seg": 0.0185, "limit_c_seg": null, "table": "Tabela 6", "rate": 0.03 }
+        { "limit_s_seg": 0.0169, "limit_c_seg": null, "table": "Tabela 2", "rate": 0.01 },
+        { "limit_s_seg": 0.0170, "limit_c_seg": null, "table": "Tabela 4", "rate": 0.02 },
+        { "limit_s_seg": 0.0172, "limit_c_seg": null, "table": "Tabela 5", "rate": 0.025 },
+        { "limit_s_seg": 0.0174, "limit_c_seg": null, "table": "Tabela 6", "rate": 0.03 }
     ],
     "Pref. Contagem": [
         { "limit_s_seg": 0.0185, "limit_c_seg": 0.0185, "table": "Tabela 1", "rate": 0.005 },
@@ -378,9 +376,7 @@ const COMMISSION_TABLES = {
         { "limit_s_seg": 0.0173, "limit_c_seg": 0.0170, "table": "Tabela 1", "rate": 0.005 },
         { "limit_s_seg": 0.0174, "limit_c_seg": 0.0171, "table": "Tabela 2", "rate": 0.01 },
         { "limit_s_seg": 0.0175, "limit_c_seg": 0.0172, "table": "Tabela 3", "rate": 0.015 },
-        { "limit_s_seg": 0.0176, "limit_c_seg": 0.0173, "table": "Tabela 4", "rate": 0.02 },
-        // { "limit_s_seg": 0.0168, "limit_c_seg": 0.0165, "table": "Tabela 5", "rate": 0.025 },
-        // { "limit_s_seg": 0.0169, "limit_c_seg": 0.0166, "table": "Tabela 6", "rate": 0.03 }
+        { "limit_s_seg": 0.0176, "limit_c_seg": 0.0173, "table": "Tabela 4", "rate": 0.02 }
     ],
     "Aeronáutica": [
         { "limit_s_seg": 0.0203, "limit_c_seg": 0.0203, "table": "Tabela 1", "rate": 0.005 },
@@ -404,7 +400,7 @@ const COMMISSION_TABLES = {
     ],
     "Tribunais Federais": [
         { "limit_s_seg": 0.0209, "limit_c_seg": 0.0209, "table": "Tabela 1", "rate": 0.005 },
-        { "limit_s_seg": 0.021, "limit_c_seg": 0.021, "table": "Tabela 2", "rate": 0.01 },
+        { "limit_s_seg": 0.0210, "limit_c_seg": 0.0210, "table": "Tabela 2", "rate": 0.01 },
         { "limit_s_seg": 0.0212, "limit_c_seg": 0.0212, "table": "Tabela 3", "rate": 0.015 },
         { "limit_s_seg": 0.0213, "limit_c_seg": 0.0213, "table": "Tabela 4", "rate": 0.02 },
         { "limit_s_seg": 0.0215, "limit_c_seg": 0.0215, "table": "Tabela 5", "rate": 0.025 },
