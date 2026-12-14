@@ -699,8 +699,12 @@ function simulate(inputs) {
     // Com seguro: 79 anos, 11 meses e 30 dias
     // Sem seguro: 75 anos, 11 meses e 30 dias
     if (dataNascimento) {
-        const hasSeguro = (comSeguro === "Sim" || comSeguro === true || convenio === "INSS" || convenio === "Exército");
-        const maxMonths = hasSeguro ? 960 : 912; // 80 anos ou 76 anos
+        const hasSeguro = (comSeguro === "Sim" || comSeguro === true || convenio === "Exército");
+        let maxMonths = 0
+        if (convenio.toUpperCase() === 'INSS') maxMonths = 924
+        else if (hasSeguro) maxMonths = 960
+        else maxMonths = 912
+
         const diferencaMeses = maxMonths - diferencaAbsolutaMeses(dataNascimento, dataContrato) - 1;
         if (diferencaMeses < prazoRefin) {
             prazoRefin = diferencaMeses;
