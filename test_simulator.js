@@ -352,6 +352,19 @@ console.log(`INSS 80a (Excedida):         ${resInssIdade80a.parecer} -> ${resIns
 console.log(`INSS Menor de 21a:           ${resInssMenor21.parecer} -> ${resInssMenor21.parecer === "Não Favorável - Idade mínima não atingida" ? "YES" : "NO"}`);
 console.log(`INSS Exato 21a:              ${resInssExato21.parecer} | Prazo: ${resInssExato21.prazoRefin}m -> ${resInssExato21.parecer === "Favorável" && resInssExato21.prazoRefin === 108 ? "YES" : "NO"}`);
 
+console.log("\nRUNNING TEST CASE 16: Bloqueio Temporário Pref. Guarulhos (Nome e Código 45415)");
+const resGuarulhosNome = simulate({ ...inputs7, taxaRefin: "Tabela Refin 21" });
+const resGuarulhosCodigoNum = simulate({ ...inputs7, convenio: 45415, taxaRefin: "Tabela Refin 21" });
+const resGuarulhosCodigoStr = simulate({ ...inputs7, convenio: "45415", taxaRefin: "Tabela Refin 21" });
+const resGuarulhosConvenioId = simulate({ ...inputs7, convenio: "Outro", convenioId: 45415, taxaRefin: "Tabela Refin 21" });
+const resGuarulhosIdeal = findIdealRefinRate(inputs7);
+
+console.log(`Pref. Guarulhos (Nome):       ${resGuarulhosNome.parecer} | Comissão: "${resGuarulhosNome.comissaoTableText}" -> ${resGuarulhosNome.parecer === "Não Favorável - Convênio temporariamente suspenso" && resGuarulhosNome.comissaoRate === 0 ? "YES" : "NO"}`);
+console.log(`Pref. Guarulhos (45415 num):  ${resGuarulhosCodigoNum.parecer} -> ${resGuarulhosCodigoNum.parecer === "Não Favorável - Convênio temporariamente suspenso" ? "YES" : "NO"}`);
+console.log(`Pref. Guarulhos (45415 str):  ${resGuarulhosCodigoStr.parecer} -> ${resGuarulhosCodigoStr.parecer === "Não Favorável - Convênio temporariamente suspenso" ? "YES" : "NO"}`);
+console.log(`Pref. Guarulhos (convenioId): ${resGuarulhosConvenioId.parecer} -> ${resGuarulhosConvenioId.parecer === "Não Favorável - Convênio temporariamente suspenso" ? "YES" : "NO"}`);
+console.log(`Pref. Guarulhos Ideal (null): ${resGuarulhosIdeal === null ? "YES" : "NO"}`);
+
 
 
 

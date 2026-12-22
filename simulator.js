@@ -439,6 +439,18 @@ for (const key in COMMISSION_TABLES_DS) {
 
 const MIN_REFIN_RATE = 0.0150;
 
+// Convênios temporariamente suspensos / bloqueados (aceita nome ou código do convênio)
+const BLOCKED_CONVENIOS = [
+    "Pref. Guarulhos",
+    "45415"
+];
+
+function isConvenioBlocked(convenio) {
+    if (convenio === null || convenio === undefined) return false;
+    const normalized = String(convenio).trim().toLowerCase();
+    return BLOCKED_CONVENIOS.some(item => item.toLowerCase() === normalized);
+}
+
 // DAYS360 US NASD Method (equivalent to Excel DAYS360)
 function days360(date1, date2) {
     const d1 = new Date(date1 + 'T00:00:00');
@@ -719,7 +731,7 @@ function simulate(inputs) {
     // INSS: Idade mínima 21 anos, máxima 79 anos e 11 meses no final do contrato, prazo máximo de 108 parcelas
     // Com seguro (ou Exército): 79 anos, 11 meses e 30 dias
     // Sem seguro: 75 anos, 11 meses e 30 dias
-    const isINSS = convenio?.toUpperCase() === 'INSS';
+    const isINSS = typeof convenio === 'string' && convenio.toUpperCase() === 'INSS';
 
     if (isINSS && prazoRefin > 108) {
         prazoRefin = 108;
@@ -947,9 +959,14 @@ function simulate(inputs) {
 
     const parecerFavoravel = (taxaPonderada >= minRate && taxaPonderada <= maxRate);
 
+    const convenioBloqueado = isConvenioBlocked(convenio)
+        || isConvenioBlocked(inputs.convenioId)
+        || isConvenioBlocked(inputs.codigoConvenio);
     const isMilitary = ["Marinha", "Exército"].includes(convenio);
     let parecer = "";
-    if (isMilitary && hasSeguro) {
+    if (convenioBloqueado) {
+        parecer = "Não Favorável - Convênio temporariamente suspenso";
+    } else if (isMilitary && hasSeguro) {
         parecer = "Não Favorável - Seguro não disponível";
     } else if (idadeMinimaNaoAtingida) {
         parecer = "Não Favorável - Idade mínima não atingida";
@@ -1130,5 +1147,7 @@ module.exports = {
     simulateAll,
     CONVENIO_DE_X_PARA,
     APOIO_RATES,
-    COMMISSION_TABLES
+    COMMISSION_TABLES,
+    BLOCKED_CONVENIOS,
+    isConvenioBlocked
 };

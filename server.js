@@ -1,7 +1,7 @@
 const express = require('express');
 const path = require('path');
 const cors = require('cors');
-const { simulate, getRefinOptions, findIdealRefinRate, simulateAll } = require('./simulator.js');
+const { simulate, getRefinOptions, findIdealRefinRate, simulateAll, isConvenioBlocked } = require('./simulator.js');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -121,6 +121,9 @@ app.post('/api/simulate-all', (req, res) => {
 app.post('/api/find-ideal-rate', (req, res) => {
     try {
         const inputs = parseSimulationInputs(req.body);
+        if (isConvenioBlocked(inputs.convenio) || isConvenioBlocked(inputs.convenioId) || isConvenioBlocked(inputs.codigoConvenio)) {
+            return res.status(404).json({ error: "Convênio temporariamente suspenso." });
+        }
         const bestOption = findIdealRefinRate(inputs);
 
         if (!bestOption) {
