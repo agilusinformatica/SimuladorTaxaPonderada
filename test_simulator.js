@@ -325,6 +325,33 @@ const resInssIntermediario = simulate({
 console.log(`INSS Taxa Ponderada: ${(resInssIntermediario.taxaPonderada * 100).toFixed(2)}% | Comissão: ${resInssIntermediario.comissaoTableText} (Esperado: Tabela 2 de comissionamento)`);
 console.log(`Faixa de Baixo Match: ${resInssIntermediario.comissaoTableText === "Tabela 2 de comissionamento" && resInssIntermediario.comissaoRate === 0.01 ? "YES" : "NO"}`);
 
+console.log("\nRUNNING TEST CASE 15: Nova Regra INSS (Idade Mín 21a, Máx 79a 11m, Prazo Máx 108m)");
+const baseInssRegra = {
+    convenio: "INSS",
+    produto: "Refin da Port",
+    comSeguro: "Não",
+    dataContrato: "2026-07-01",
+    primeiroVencimento: "2026-08-15",
+    prazoRefin: 120,
+    taxaRefin: 0.0185,
+    pmtRefin: 3000,
+    contracts: [{ saldo: 100000.0, prazo: 50, pmt: 3000.0 }]
+};
+
+const resInssPrazoMax = simulate({ ...baseInssRegra, dataNascimento: "1980-01-01" });
+const resInssIdadeMax79a11m = simulate({ ...baseInssRegra, dataNascimento: "1955-08-01" }); // 70a 11m -> max 108m
+const resInssIdade75a = simulate({ ...baseInssRegra, dataNascimento: "1951-07-01" }); // 75a 0m -> max 59m
+const resInssIdade80a = simulate({ ...baseInssRegra, dataNascimento: "1946-07-01" }); // 80a 0m -> prazo <= 0
+const resInssMenor21 = simulate({ ...baseInssRegra, dataNascimento: "2005-07-02" }); // 20a 11m 29d (1 dia antes dos 21)
+const resInssExato21 = simulate({ ...baseInssRegra, dataNascimento: "2005-07-01" }); // 21a exatos
+
+console.log(`INSS Prazo Cap 120->108:     ${resInssPrazoMax.prazoRefin}m (Esperado: 108) -> ${resInssPrazoMax.prazoRefin === 108 ? "YES" : "NO"}`);
+console.log(`INSS 70a 11m (Max 79a 11m):  ${resInssIdadeMax79a11m.prazoRefin}m (Esperado: 108) -> ${resInssIdadeMax79a11m.prazoRefin === 108 ? "YES" : "NO"}`);
+console.log(`INSS 75a 0m (Max 79a 11m):   ${resInssIdade75a.prazoRefin}m (Esperado: 59)  -> ${resInssIdade75a.prazoRefin === 59 ? "YES" : "NO"}`);
+console.log(`INSS 80a (Excedida):         ${resInssIdade80a.parecer} -> ${resInssIdade80a.parecer === "Não Favorável - Idade máxima excedida" ? "YES" : "NO"}`);
+console.log(`INSS Menor de 21a:           ${resInssMenor21.parecer} -> ${resInssMenor21.parecer === "Não Favorável - Idade mínima não atingida" ? "YES" : "NO"}`);
+console.log(`INSS Exato 21a:              ${resInssExato21.parecer} | Prazo: ${resInssExato21.prazoRefin}m -> ${resInssExato21.parecer === "Favorável" && resInssExato21.prazoRefin === 108 ? "YES" : "NO"}`);
+
 
 
 

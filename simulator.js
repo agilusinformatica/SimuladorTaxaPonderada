@@ -506,6 +506,26 @@ function diferencaAbsolutaMeses(dataStr1, dataStr2) {
     return diferenca
 }
 
+function calcularIdadeAnos(dataNascimento, dataReferencia) {
+    const nasc = ehDataValida(dataNascimento)
+        ? dataNascimento
+        : new Date(String(dataNascimento).substring(0, 10) + 'T00:00:00Z');
+    const ref = ehDataValida(dataReferencia)
+        ? dataReferencia
+        : new Date(String(dataReferencia).substring(0, 10) + 'T00:00:00Z');
+
+    if (isNaN(nasc.getTime()) || isNaN(ref.getTime())) {
+        return null;
+    }
+
+    let idade = ref.getUTCFullYear() - nasc.getUTCFullYear();
+    const mesDiff = ref.getUTCMonth() - nasc.getUTCMonth();
+    if (mesDiff < 0 || (mesDiff === 0 && ref.getUTCDate() < nasc.getUTCDate())) {
+        idade--;
+    }
+    return idade;
+}
+
 // Add months preserving date (Excel EDATE behavior)
 function addMonths(startDateStr, months) {
     const d = new Date(startDateStr + 'T00:00:00');
@@ -695,15 +715,29 @@ function simulate(inputs) {
         });
     }
 
-    // Regra de Idade Máxima:
-    // Com seguro: 79 anos, 11 meses e 30 dias
+    // Regra de Idade e Prazo Máximo:
+    // INSS: Idade mínima 21 anos, máxima 79 anos e 11 meses no final do contrato, prazo máximo de 108 parcelas
+    // Com seguro (ou Exército): 79 anos, 11 meses e 30 dias
     // Sem seguro: 75 anos, 11 meses e 30 dias
+    const isINSS = convenio?.toUpperCase() === 'INSS';
+
+    if (isINSS && prazoRefin > 108) {
+        prazoRefin = 108;
+    }
+
+    let idadeMinimaNaoAtingida = false;
     if (dataNascimento) {
+        if (isINSS) {
+            const idadeAnos = calcularIdadeAnos(dataNascimento, dataContrato);
+            if (idadeAnos !== null && idadeAnos < 21) {
+                idadeMinimaNaoAtingida = true;
+            }
+        }
+
         const hasSeguro = (comSeguro === "Sim" || comSeguro === true || convenio === "Exército");
-        let maxMonths = 0
-        if (convenio.toUpperCase() === 'INSS') maxMonths = 924
-        else if (hasSeguro) maxMonths = 960
-        else maxMonths = 912
+        let maxMonths = 0;
+        if (isINSS || hasSeguro) maxMonths = 960;
+        else maxMonths = 912;
 
         const diferencaMeses = maxMonths - diferencaAbsolutaMeses(dataNascimento, dataContrato) - 1;
         if (diferencaMeses < prazoRefin) {
@@ -917,6 +951,8 @@ function simulate(inputs) {
     let parecer = "";
     if (isMilitary && hasSeguro) {
         parecer = "Não Favorável - Seguro não disponível";
+    } else if (idadeMinimaNaoAtingida) {
+        parecer = "Não Favorável - Idade mínima não atingida";
     } else if (prazoRefin <= 0) {
         parecer = "Não Favorável - Idade máxima excedida";
     } else {
